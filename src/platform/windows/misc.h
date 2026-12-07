@@ -30,6 +30,21 @@ namespace platf {
   HDESK syncThreadDesktop();
 
   /**
+   * @brief Check if the current process is running with system-level privileges.
+   *
+   * @return `true` if the current process has system-level privileges, `false` otherwise.
+   */
+  bool is_running_as_system();
+
+  /**
+   * @brief Obtain the current session user's primary token.
+   *
+   * @param elevated Whether an elevated token should be returned when available.
+   * @return The user's token, or `nullptr` on error. The caller must close it.
+   */
+  HANDLE retrieve_users_token(bool elevated);
+
+  /**
    * @brief Build a command that delegates URL activation to the Windows shell.
    *
    * @param command_processor Absolute path to the system command processor.

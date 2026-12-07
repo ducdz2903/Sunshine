@@ -1,0 +1,25 @@
+---
+# Builds the Windows packages for this fork's clipboard sync branch.
+name: Fork Windows Build
+permissions: {}
+
+on:
+  push:
+    branches:
+      - clipboard-sync
+  workflow_dispatch:
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  build-windows:
+    name: Windows
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci-windows.yml
+    with:
+      publish_release: 'false'
+      release_commit: ${{ github.sha }}
+      release_version: 2026.1207.${{ github.run_number }}

@@ -25,6 +25,7 @@
 #include <Simple-Web-Server/server_http.hpp>
 
 // local includes
+#include "clipboard_sync.h"
 #include "config.h"
 #include "display_device.h"
 #include "file_handler.h"
@@ -1778,6 +1779,11 @@ namespace nvhttp {
       resume(host_audio, resp, req);
     };
     https_server.resource["^/cancel$"]["GET"] = cancel;
+    https_server.resource["^/clipboard/get$"]["GET"] = clipboard_sync::handle_get;
+    https_server.resource["^/clipboard/fetch$"]["GET"] = clipboard_sync::handle_fetch;
+    https_server.resource["^/clipboard/upload/begin$"]["GET"] = clipboard_sync::handle_upload_begin;
+    https_server.resource["^/clipboard/upload/chunk$"]["POST"] = clipboard_sync::handle_upload_chunk;
+    https_server.resource["^/clipboard/upload/finish$"]["GET"] = clipboard_sync::handle_upload_finish;
 
     https_server.config.reuse_address = true;
     https_server.config.address = net::get_bind_address(address_family);
