@@ -888,6 +888,7 @@ namespace config {
     true,  // system_tray
     {},  // prep commands
     {},  // csrf_allowed_origins
+    {},  // sync_folder
   };
 
   /**
@@ -1943,6 +1944,7 @@ namespace config {
 
     string_restricted_f(vars, "address_family", sunshine.address_family, {"ipv4"sv, "both"sv});
     string_f(vars, "bind_address", sunshine.bind_address);
+    string_f(vars, "sync_folder", sunshine.sync_folder);
 
     bool upnp = false;
     bool_f(vars, "upnp"s, upnp);

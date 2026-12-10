@@ -26,6 +26,7 @@
 
 // local includes
 #include "clipboard_sync.h"
+#include "folder_sync.h"
 #include "config.h"
 #include "display_device.h"
 #include "file_handler.h"
@@ -1784,6 +1785,12 @@ namespace nvhttp {
     https_server.resource["^/clipboard/upload/begin$"]["GET"] = clipboard_sync::handle_upload_begin;
     https_server.resource["^/clipboard/upload/chunk$"]["POST"] = clipboard_sync::handle_upload_chunk;
     https_server.resource["^/clipboard/upload/finish$"]["GET"] = clipboard_sync::handle_upload_finish;
+    https_server.resource["^/sync/list$"]["GET"] = folder_sync::handle_list;
+    https_server.resource["^/sync/read$"]["GET"] = folder_sync::handle_read;
+    https_server.resource["^/sync/write$"]["POST"] = folder_sync::handle_write;
+    https_server.resource["^/sync/commit$"]["GET"] = folder_sync::handle_commit;
+    https_server.resource["^/sync/delete$"]["GET"] = folder_sync::handle_delete;
+    https_server.resource["^/sync/rename$"]["GET"] = folder_sync::handle_rename;
 
     https_server.config.reuse_address = true;
     https_server.config.address = net::get_bind_address(address_family);

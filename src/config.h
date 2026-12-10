@@ -410,6 +410,8 @@ namespace config {
     // List of allowed origins for CSRF protection (e.g., "https://example.com,https://app.example.com")
     // Comma-separated list of additional origins. Default includes localhost variants and web UI port.
     std::vector<std::string> csrf_allowed_origins;  ///< Additional origins allowed by CSRF validation.
+
+    std::string sync_folder;  ///< Folder kept in sync with Moonlight clients; empty disables folder sync.
   };
 
   extern video_t video;

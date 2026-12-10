@@ -2115,6 +2115,32 @@ consent prompt for directory ACLs, so the Web UI shows setup steps for correctin
     </tr>
 </table>
 
+### sync_folder
+
+<table>
+    <tr>
+        <td>Description</td>
+        <td colspan="2">
+            A folder that is kept in sync with the folder chosen in Moonlight while a client is streaming.
+            Changes made on either side are copied to the other side. Deleted files are moved to a
+            `.moonlight-sync-trash` subfolder instead of being removed. Leave empty to disable folder sync.
+            @note{Requires a Moonlight client with folder sync support.}
+        </td>
+    </tr>
+    <tr>
+        <td>Default</td>
+        <td colspan="2">@code{}
+            (empty, disabled)
+            @endcode</td>
+    </tr>
+    <tr>
+        <td>Example</td>
+        <td colspan="2">@code{}
+            sync_folder = C:\Users\me\Documents\Synced
+            @endcode</td>
+    </tr>
+</table>
+
 ## Advanced
 
 ### fec_percentage

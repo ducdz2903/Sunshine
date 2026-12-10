@@ -54,5 +54,13 @@ const config = ref(props.config)
       <div class="form-text">{{ $t('config.file_state_desc') }}</div>
     </div>
 
+    <!-- Sync Folder -->
+    <div class="mb-3">
+      <label for="sync_folder" class="form-label">{{ $t('config.sync_folder') }}</label>
+      <input type="text" class="form-control" id="sync_folder" placeholder="C:\Users\me\Documents\Synced"
+             v-model="config.sync_folder" />
+      <div class="form-text">{{ $t('config.sync_folder_desc') }}</div>
+    </div>
+
   </div>
 </template>
